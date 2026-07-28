@@ -12,5 +12,4 @@ class BasicChatbotNode:
         Process the current state and generate a response using the LLM
         """
         response = self.llm.invoke(state['messages'])
-        state['messages'].append(response)
-        return state
+        return {"messages": [response]}
