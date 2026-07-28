@@ -21,9 +21,11 @@ class LoadStreamlitUI:
 
         with st.sidebar:
             llm_options = self.config.get_llm_options()
+            ollama_model_options = self.config.get_ollama_model_options()
             usecase_options = self.config.get_usecase_options()
             
             self.user_controls["selected_llm"] = st.selectbox("SELECT LLM", llm_options)
+            self.user_controls["selected_ollama_model"] = st.selectbox("SELECT MODEL", ollama_model_options)
             self.user_controls["selected_usecase"] = st.selectbox("SELECT USECASE", usecase_options)
 
         return self.user_controls
