@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/image.png" width="200" alt="Agentic Chatbot logo" onerror="this.style.display='none'">
+  <img src="assets/image.png" width="500" alt="Agentic Chatbot logo" onerror="this.style.display='none'">
   
   # 🤖 Agentic Chatbot
   *State-of-the-art, graph-based local & cloud AI chatbot using LangGraph and Streamlit*
