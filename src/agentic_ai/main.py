@@ -14,7 +14,7 @@ def load_agentic_app():
         st.error("Error: Failed to load user input from the UI")
         return
 
-    user_message = st.chat_input("Enter your message")
+    user_message = st.chat_input("Enter your message", accept_file=True, file_type=["png", "jpg"])
 
     if user_message:
         try:
