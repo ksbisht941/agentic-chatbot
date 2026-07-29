@@ -18,6 +18,9 @@ class Config:
 
     def get_ollama_model_options(self):
         return [x.strip() for x in self.config.get(section="DEFAULT", option="OLLAMA_MODEL_OPTIONS").split(",")]
+
+    def get_groq_model_options(self):
+        return [x.strip() for x in self.config.get(section="DEFAULT", option="GROQ_MODEL_OPTIONS").split(",")]
         
     def get_page_title(self):
         return self.config.get(section="DEFAULT", option="PAGE_TITLE")

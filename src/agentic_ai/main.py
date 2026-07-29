@@ -16,7 +16,7 @@ def load_agentic_app():
 
     user_message = st.chat_input("Enter your message", accept_file=True, file_type=["png", "jpg"])
 
-    if user_message:
+    if user_message and user_message.text:
         try:
             obj_llm = OllamaLLM(user_controls_input=user_controls)
             model = obj_llm.get_llm_model() 
@@ -33,15 +33,11 @@ def load_agentic_app():
             
             graph_builder = GraphBuilder(model)
 
-            if usecase == "Basic Chatbot":
-                try:
-                    graph = graph_builder.setup_graph(usecase)
-                    DisplayResultStreamlit(usecase, graph, user_message).display_result_on_ui()
-                except Exception as e:
-                    st.error(f"Error: Failed to build graph: {e}")
-            else:
-                st.error("Error: Invalid use case")
-                return    
+            try:
+                graph = graph_builder.setup_graph(usecase)
+                DisplayResultStreamlit(usecase, graph, user_message.text).display_result_on_ui()
+            except Exception as e:
+                st.error(f"Error: Failed to build graph: {e}")
             
         except Exception as e:
             raise ValueError(f"Error: Failed to initialize LLM Model: {e}")

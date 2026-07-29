@@ -8,8 +8,13 @@ class DisplayResultStreamlit:
 
     def stream_response(self, graph, user_message):
         for msg, metadata in graph.stream({'messages': [('user', user_message)]}, stream_mode="messages"):
-            if hasattr(msg, "content") and isinstance(msg.content, str) and msg.content:
-                yield msg.content
+            
+            # print(msg)
+            # print(metadata)
+
+            if metadata.get("langgraph_node") == "chatbot":
+                if hasattr(msg, "content") and isinstance(msg.content, str) and msg.content:
+                    yield msg.content
     
     def display_result_on_ui(self):
         usecase = self.usecase
@@ -23,5 +28,6 @@ class DisplayResultStreamlit:
             with st.chat_message("assistant"):
                 st.write_stream(self.stream_response(self.graph, self.user_message))
 
-        else:
-            st.error("Error: Invalid use case")
+        elif self.usecase == "Chatbot With Tool":
+            with st.chat_message("assistant"):
+                st.write_stream(self.stream_response(self.graph, self.user_message))
