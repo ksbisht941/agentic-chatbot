@@ -1,11 +1,5 @@
 import streamlit as st
 import os
-import sys
-
-# # Add the project root directory to sys.path so imports from 'src' work when running directly with streamlit
-# project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
-# if project_root not in sys.path:
-#     sys.path.insert(0, project_root)
 
 from src.agentic_ai.ui.uiconfigfile import Config
 
@@ -18,6 +12,9 @@ class LoadStreamlitUI:
     def load_streamlit_ui(self):
         st.set_page_config(page_title="🤖 " + self.config.get_page_title(), layout="wide")
         st.header("🤖 " + self.config.get_page_title())
+
+        st.session_state.is_fetched_button_clicked = False
+        st.session_state.timeframe = ""
 
         with st.sidebar:
             llm_options = self.config.get_llm_options()
@@ -40,11 +37,21 @@ class LoadStreamlitUI:
 
             self.user_controls["selected_usecase"] = st.selectbox("SELECT USECASE", usecase_options)
 
-            if self.user_controls["selected_usecase"] == "Chatbot With Tool":
+            if self.user_controls["selected_usecase"] == "Chatbot With Tool" or self.user_controls["selected_usecase"] == "AI News":
                 os.environ["TAVILY_API_KEY"] = self.user_controls["TAVILY_API_KEY"] = st.session_state["TAVILY_API_KEY"] = st.text_input("Enter Tavily Secret Key", type="password")
 
                 # if not self.user_controls["TAVILY_API_KEY"]:
                 #     st.warning("⚠️ Please enter the tavily secret key to access its models")
+
+            
+            if self.user_controls["selected_usecase"] == "AI News":
+                st.subheader("📰 AI News Explorer")
+                selected_news_time_frame = st.selectbox("⏱️ SELECT TIME FRAME", ['Daily', 'Weekly', 'Monthly'], index=0)
+
+                if st.button("🔎 Fetch Latest AI News", use_container_width=True):
+                    st.session_state.timeframe = selected_news_time_frame
+                    st.session_state.is_fetched_button_clicked = True
+                
 
         return self.user_controls
 

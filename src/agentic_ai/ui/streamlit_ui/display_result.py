@@ -27,7 +27,26 @@ class DisplayResultStreamlit:
         if self.usecase == "Basic Chatbot":
             with st.chat_message("assistant"):
                 st.write_stream(self.stream_response(self.graph, self.user_message))
+                st.feedback("thumbs", key="basic_chatbot_feedback", disabled=False)
 
         elif self.usecase == "Chatbot With Tool":
             with st.chat_message("assistant"):
                 st.write_stream(self.stream_response(self.graph, self.user_message))
+                st.feedback("thumbs", key="chatbot_with_tool_feedback", disabled=False)
+
+        elif self.usecase == "AI News":
+            frequency = self.user_message.lower()
+            with st.spinner(f"Fetching {frequency} News and Summarizing..."):
+                result = graph.invoke({'messages': frequency})
+
+                try:
+                    AI_NEWS_PATH = f"./AINews/AINews_{frequency}.md"
+                    with open(AI_NEWS_PATH, "r") as f:
+                        st.markdown(f.read(), unsafe_allow_html=True)
+                    
+                    st.feedback("thumbs", key="ai_news_feedback", disabled=False)
+                except FileNotFoundError as e:
+                    st.error(f"News File Not Generated or Not Found: {AI_NEWS_PATH}\n Error: {e}")
+                except Exception as e:
+                    st.error(f"An error occured: {e}")
+            
